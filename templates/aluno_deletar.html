@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Excluir Aluno{% endblock %}
+
+{% block content %}
+<h2>Confirmar exclusão</h2>
+<p>Tem certeza que deseja excluir o aluno ? </p> <p><strong>{{ aluno.nome }}</strong></p>
+
+<form method="post" style="margin-top: 20px;">
+    {% csrf_token %}
+
+
+    <button type="submit" title="Confirmar exclusão" style="background:none; border:none; cursor:pointer; color:#e74c3c;">
+        <i class="fa-solid fa-trash"></i>
+    </button>
+
+    <a href="{% url 'lista_alunos' %}" title="Cancelar" style="color: gray;">
+        <i class="fa-solid fa-arrow-left"></i>
+    </a>
+</form>
+
+{% endblock %}
